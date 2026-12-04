@@ -155,32 +155,27 @@ export const projects: Project[] = [
 		members: ["totosuki"],
 		links: [repo("Chusai")],
 	},
-	{
-		id: "gasho-plugins",
-		name: "GashoPlugins",
-		category: "agent",
-		kind: "Plugins",
-		summary: "Plugins for Gasho: GitHub, kanban, usage meters and themes.",
-		created: "2026-11-14",
-		stack: ["TypeScript"],
-		runsOn: ["Gasho"],
-		status: "active",
-		members: ["totosuki", "4rna-y"],
-		links: [repo("GashoPlugins")],
-	},
+	// Gasho は、Gasho・GashoPlugins・Gasho.Web・Gasho.Hub などの Gasho* のリポジトリをまとめて 1 つの点で出す。
+	// リポジトリが増えても点は増やさず、一覧は「All repositories」のリンク（GitHub の絞り込み）で開く。
 	{
 		id: "gasho",
 		name: "Gasho",
 		category: "agent",
 		kind: "Dashboard",
-		summary: "Every Claude Code session and its Git status, on one screen.",
+		summary:
+			"Every Claude Code session and its Git status on one screen, with plugins for GitHub, kanban and themes.",
 		created: "2026-11-11",
-		stack: ["TypeScript", "React", "Node.js"],
+		stack: ["TypeScript", "React", "Rust", "Kotlin"],
 		runsOn: ["Mac", "Ubuntu Server"],
 		status: "active",
 		members: ["totosuki", "4rna-y"],
 		links: [
 			repo("Gasho"),
+			{
+				label: "All repositories",
+				href: "https://github.com/orgs/4rtofl/repositories?q=Gasho",
+				note: "4rtofl/Gasho*",
+			},
 			{
 				label: "Website",
 				href: "https://nakamaba.4rtofl.org/gasho/",
@@ -326,6 +321,27 @@ export const projects: Project[] = [
 		members: ["yu1sh"],
 		links: [repo("Audipp")],
 	},
+	{
+		id: "keyrace",
+		name: "Keyrace",
+		category: "apps",
+		kind: "Web game",
+		summary:
+			"A real-time typing race for up to eight players, in Japanese, English or code.",
+		created: "2026-11-29",
+		stack: ["TypeScript", "React", "WebSocket"],
+		runsOn: ["Browser", "Docker"],
+		status: "active",
+		members: ["yu1sh"],
+		links: [
+			repo("Keyrace"),
+			{
+				label: "Website",
+				href: "https://typing.osuaim.f5.si/",
+				note: "typing.osuaim.f5.si",
+			},
+		],
+	},
 
 	// D. 組織の運用
 	{
@@ -430,12 +446,6 @@ export const actors: Actor[] = [
 			"Claude Code on members' machines and in Chusai, and the models behind Bobert and the reviewer.",
 	},
 	{ id: "gasho", name: "Gasho", kind: "Dashboard", project: "gasho" },
-	{
-		id: "gasho-plugins",
-		name: "GashoPlugins",
-		kind: "Plugins",
-		project: "gasho-plugins",
-	},
 ];
 
 export const flows: Flow[] = [
@@ -557,12 +567,6 @@ export const flows: Flow[] = [
 				actor: "gasho",
 				label: "live session",
 				text: "Streams each session to one screen",
-				branch: {
-					actor: "gasho-plugins",
-					label: "plugins",
-					text: "Adds GitHub, kanban and themes",
-					dir: "in",
-				},
 			},
 			{
 				actor: "github",
@@ -577,7 +581,7 @@ export const flows: Flow[] = [
 		stops: [
 			{
 				actor: "github",
-				text: "A pull request opens on Gasho or GashoPlugins",
+				text: "A pull request opens on Gasho",
 			},
 			{
 				actor: "uiux-auto-reviewer",
@@ -593,7 +597,7 @@ export const flows: Flow[] = [
 		stops: [
 			{
 				actor: "github",
-				text: "A pull request is merged on Gasho or GashoPlugins",
+				text: "A pull request is merged on Gasho",
 			},
 			{
 				actor: "chusai",

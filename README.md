@@ -32,6 +32,7 @@ npm run check    # Biome と型の検査
 中身はすべて [src/data.ts](src/data.ts) にあります。図の配置（角度・線の曲がり方・ラベルの位置・外のものの置き場所）は自動で決まるので、座標を書く必要はありません。サイトに出る文（説明・流れの手順・線に添える説明）は英語で、説明は 1 文で書きます。
 
 - リポジトリを足す: `projects` に 1 件足し、`summary` に 1 文の説明を、`created` に GitHub でリポジトリを作った日を書く。図の上では、`categories` の順、各カテゴリの中では書いた順に時計回りで並ぶ。`members` には、主に開発している人の GitHub の ID を書く
+- Gasho のリポジトリ（Gasho・GashoPlugins・Gasho.Web・Gasho.Hub など、名前が Gasho で始まるもの）は、まとめて 1 つの点 Gasho で出す。新しく増えても点は足さない。Gasho の説明欄の「All repositories」は、GitHub で名前に Gasho を含むリポジトリの一覧を開く
 - 流れを足す: `flows` に 1 件足す。`stops` には、上から順に「どこで（`actor`）何が起きるか（`text`）」を書き、前の場所からここへ来る線に添える短い説明を `label` に書く。横から合流するもの・横へ分かれるものは `branch` に書く（`dir` は `in` か `out`）。始まりの場所へ戻る段（返事が届くなど）は、`label` を書いたときだけ線を引き、書かなければ番号だけ付く
 - 流れに出てくるものを足す: `actors` に足す。リポジトリなら `project` にその id を書く。書かなければ外のものとして輪の外の箱で描き、`about` の文を説明に出す。`hub: true` のもの（GitHub）は図の中心で表す。外のものには、流れの一覧と手順に出すアイコンの名前を `icon` に書く（使える名前は [src/icons.ts](src/icons.ts)。書かなければ四角）
 - メンバーを足す: `members` に GitHub の ID とアイコンの URL を足す
